@@ -1,0 +1,8 @@
+node_modules/
+release/
+.test-output/
+resources/ffmpeg-win64/
+resources/ffmpeg-dev/
+.ffmpeg-download.zip
+.ffmpeg-extract/
+*.log

@@ -1,0 +1,73 @@
+{
+  "name": "pptx-to-video",
+  "productName": "PPTX to Video",
+  "version": "1.0.0",
+  "description": "Convert PowerPoint (.pptx) presentations into MP4 videos, with real slide parsing and ffmpeg export.",
+  "main": "src/main/main.js",
+  "author": "Navin Kumar Jha",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "fetch-ffmpeg": "node scripts/fetch-ffmpeg.js",
+    "test:pipeline": "node scripts/test-pipeline.js",
+    "pack": "electron-builder --dir",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.9.3",
+    "fluent-ffmpeg": "^2.1.3",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "electron": "^43.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.navinkjha.pptxtovideo",
+    "productName": "PPTX to Video",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/ffmpeg-win64",
+        "to": "ffmpeg-win64",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "electronDownload": {
+      "isVerifyChecksum": false
+    }
+  }
+}
